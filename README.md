@@ -6,7 +6,7 @@ Describe the trail run you want in plain words, and Vert finds a route in Marin 
 
 ![Vert's trail routes drawn over a relief map of Marin, with one loop on Mount Tamalpais highlighted](vert-routes.jpg)
 
-Built by Leela Sarukkai and Emma Broderick. This page explains how Vert works. The source code is private.
+Built by Leela Sarukkai and Emma B. This page explains how Vert works. The source code is private.
 
 ## What it does
 
