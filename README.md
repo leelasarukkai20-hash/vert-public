@@ -96,7 +96,7 @@ Every code change runs these automatically:
 
 | Check | What it asks |
 | --- | --- |
-| 36 everyday searches | Do the routes shown fit what the runner said? "Two hours, hilly" is one. |
+| 36 everyday searches | Do the routes shown fit what the runner said? "Two hours, hilly" is one example. |
 | 136 recommendation cases | Do ranking, pace, weather and saved preferences behave as they should? |
 | 365 code tests | Do the app, route generator and trail rules work as built? |
 
