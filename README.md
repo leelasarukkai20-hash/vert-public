@@ -83,12 +83,10 @@ We built a private review tool, Curate, for deciding what gets into the library.
 1. **Generate.** The route generator proposes loops and out-and-backs from each trailhead at a range of distances.
 2. **Screen.** Code drops any route that uses a path where running isn't allowed, spends too long on roads, or has a side trip that leads nowhere.
 3. **Judge.** One of us looks at each remaining route on a map, with its trails listed in order, and marks it Keep, Maybe or Reject, with a note on why when it helps.
-4. **Edit.** A kept route becomes a draft. Its name, description, scenery tags, water and parking are filled in from map data for us to check and correct.
+4. **Edit.** A kept route becomes a draft. Its name, description, scenery tags, water and parking start from map data, and we edit them in Curate.
 5. **Publish.** Only published routes can be suggested to runners.
 
 In one round we marked 519 generated routes and rejected 47. The reasons went back into the generator. For example, several rejected out-and-backs turned around at small ponds, so out-and-backs no longer turn at ponds.
-
-For the largest batch, 675 drafts made from routes we had already kept, we read 50 closely before publishing. We chose 15 of those to stand for different kinds of route, such as the very long, the street-heavy and the unusual, and applied what we learned to the whole batch.
 
 People make the calls on trail rules too. We confirm each land manager's rules on running and dogs before the generator relies on them, and we reviewed more than 1,700 paths whose status was unclear on the map.
 
