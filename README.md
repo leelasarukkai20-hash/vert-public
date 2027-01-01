@@ -61,7 +61,7 @@ In one round we reviewed 519 generated routes and rejected 47. The reasons impro
 
 ### Is the generator getting better? We check it against our own decisions.
 
-Those Keep and Reject decisions are our ground truth. When we change how routes are generated, we can plan the same runs again and compare. The routes we kept should still appear, and the ones we rejected should not.
+Our ground truth is the set of Marin routes we picked and tagged by hand when we started. Keep and Reject are our expert feedback on the routes the generator makes. When we change the generator, we plan the same runs again and check it against both.
 
 ### Does Vert give runners what they asked for? Evals check.
 
