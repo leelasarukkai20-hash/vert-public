@@ -10,25 +10,26 @@ Co-founded by Leela Sarukkai and Emma B. This page is an overview. The source co
 
 ## The problem
 
-Vert started with a problem Leela had as a competitive trail runner: finding the right route for each run.
+Vert comes out of a common problem a lot of runners face. When you're training for something big, you don't always want to run the same thing. You want to find new, challenging routes.
 
-A runner usually knows what they want from a run, such as "12 miles with lots of climbing". Turning that into a route means studying maps, checking which trails are open and guessing how long it will take. That is a lot of work before the run has even started.
+On trails, that takes more work. You need to know the trail conditions and the forecast, and you need a route you can open offline. That means pulling together a lot of different data sources yourself.
+
+Leela and Emma faced this problem too. They met trail running up Mount Tam one morning for sunrise, and after many conversations on the mountain and with their friends, they realized how common it was.
 
 ## What runners need
 
-- **To ask in their own words**, without learning a set of filters.
-- **A route that fits the day**: the distance, the climbing, the scenery and the time they have.
-- **A route they can trust**: open, allowed and worth running.
-- **A realistic finish time** for their own pace on that terrain.
+- A route that fits their training plan, with the right miles and climbing for that day
+- A route that works for where they want to run and how much time they have
+- A clear route on trails that are open
 
 ## The solution
 
-One request, such as "12 miles, lots of climbing, singletrack, ocean views", returns a top pick and two alternates. Each comes with a map, an elevation profile, a time estimate and the reasons it was chosen. Runners can save a route for offline use, share it with a link or download it as a GPX file.
+You tell Vert what you want to run, like "12 miles, lots of climbing, singletrack, ocean views". It gives you a top pick and two alternates, and says why it chose them.
 
-There are two ways to ask:
-
-- **In Vert.** Go to [vert.monster](https://vert.monster), sign in with an email and describe the run.
-- **In Claude.** Vert is also an MCP app, so runners can ask in a conversation they are already having and see the routes there as cards. Searching needs no Vert account. [Here is how to add it](https://vert.monster/claude).
+- Each route has a 3D map, an elevation profile and a time estimate.
+- Routes with a recorded closure, a Red Flag Warning or land that's shut at that hour don't come up.
+- You can save a route to your phone and open it without signal, share it with a link or download the GPX file.
+- Vert also works inside Claude, and you can search there without a Vert account. [Here is how to add it](https://vert.monster/claude).
 
 For example, ask Claude:
 
@@ -44,9 +45,9 @@ Vert returned these three on December 30, 2026:
 
 ### How a request becomes a route
 
-1. **AI understands the request.** It turns the runner's words into a distance, climbing, scenery, start time and anything to avoid.
-2. **Vert matches it to real routes.** It ranks a library of more than 700 routes, most of them created by a route generator we built. The AI never makes up a trail.
-3. **Unsafe options are removed.** Vert leaves out routes with a recorded closure, on land that is shut at that hour or under a Red Flag Warning.
+1. AI reads the request and pulls out the distance, climbing, scenery, start time and anything to avoid.
+2. Vert looks for routes that match. Most of them come from a route generator we built on real trail data. The AI never makes up a trail.
+3. Anything closed, off limits at that hour or under a Red Flag Warning gets removed.
 
 ## How we test it
 
