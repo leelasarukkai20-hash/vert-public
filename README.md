@@ -56,23 +56,26 @@ Vert returned these three on December 30, 2026:
 
 ### The tools Claude can use
 
-| Tool | What it does | Why it's there |
-| --- | --- | --- |
-| `find_routes` | Takes what you asked for, like distance, climbing, scenery and start time, and returns up to three routes. | So you can ask for a run in your own words. |
-| `get_route` | Gets the details of one route, like the surface, water, dogs, parking and closures. | So you can ask questions before you pick one. |
-| `save_route` | Saves a route to your Vert account. The card has a button to keep it on your phone. | So you have it when there's no signal. |
-| `log_run` | Records that you ran a route, after Claude compares your run with 12 points along it. | So you have a record of your runs, and it helps us check the route. |
+| Tool | What it does |
+| --- | --- |
+| `find_routes` | Takes what you asked for, like distance, climbing, scenery and start time, and returns up to three routes. |
+| `get_route` | Gets the details of one route, like the surface, water, dogs, parking and closures. |
+| `save_route` | Saves a route to your Vert account. The card has a button to keep it on your phone. |
+| `log_run` | Records that you ran a route, after Claude compares your run with 12 points along it. |
 
 If you've connected your calendar or Strava to Claude, it can use your free time and your usual pace to pick a better route.
 
-### The guardrails
+## Safety guardrails
 
-- **Real trails only.** Claude can only suggest routes that are already in Vert. It can't make one up.
-- **Closed routes are left out.** So are routes under a Red Flag Warning or on land that's shut at that hour. If that hides a route you would have seen, Claude is told to let you know.
-- **Marin only, for now.** Vert covers part of Marin today. If you ask about somewhere else, Claude is told to say so.
-- **You sign in before anything is saved.** Searching needs no account. Saving a route or logging a run does, and you approve the connection first.
-- **Vert only needs a little about you.** Claude is told to send Vert only what it needs, like your pace or how long you have. Vert doesn't ask for your activities, heart rate or calendar events, and it doesn't keep your pace or free time.
-- **A run has to match the route.** It only counts as checked if it passed at least 10 of the 12 points.
+These are built into Vert, so they apply whether you search in the app or in Claude.
+
+- **Never a trail we know is closed.** If any part of a route has a recorded closure, Vert won't recommend it until the closure ends.
+- **Never on land that's shut.** Vert uses your start time and how long the run should take. If you'd be on that land outside its opening hours, the route is left out.
+- **Fire weather counts.** During a Red Flag Warning, Vert leaves out routes on land that closes, or that start where the roads are closed to cars.
+- **Dogs only where they're allowed.** If you say you're bringing your dog, you only see routes that allow dogs.
+- **A heads-up about the dark.** If Vert knows your pace, it tells you when a run would finish after last light.
+
+When opening hours or a Red Flag Warning hide a route you would have seen, Vert tells you why.
 
 ## How we test it
 
