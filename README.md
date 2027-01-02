@@ -81,15 +81,19 @@ When opening hours or a Red Flag Warning hide a route you would have seen, Vert 
 
 We ask three questions, and each needs a different kind of test.
 
-### Is this route worth running? People decide.
+### Is this route worth running? Experts decide.
 
-Software can measure a route, but it can't tell whether a runner would enjoy it. One of us looks at each generated route on a map and marks it Keep, Maybe or Reject, often with a reason. Only routes we publish can be suggested to runners.
+Software can measure a route, but it can't tell whether a runner would enjoy it. So we built Curate, our validation suite for subject matter experts (SMEs). Here, that means trail runners who know Marin.
+
+In Curate, an expert looks at each generated route on a map, with its trails listed in order, and marks it Keep, Maybe or Reject, often with a reason. Only routes that were kept can be published and suggested to runners.
 
 In one round we reviewed 519 generated routes and rejected 47. The reasons improve the generator. For example, we kept rejecting routes that turned around at small ponds, so it no longer turns around there.
 
-### Is the generator getting better? We check it against our own decisions.
+### Is the generator getting better? We check it against our ground truth.
 
-Our ground truth is the set of Marin routes we picked and tagged by hand when we started. Keep and Reject are our expert feedback on the routes the generator makes. When we change the generator, we plan the same runs again and check it against both.
+Our ground truth is a database of 764 Marin routes, each one approved by an expert. We picked 54 by hand. The other 710 came from our generator, and each was marked Keep in Curate.
+
+When we change the generator, we plan the same runs again. The routes we kept should still appear, and the ones we rejected should not.
 
 ### Does Vert give runners what they asked for? Evals check.
 
