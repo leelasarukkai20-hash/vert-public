@@ -29,7 +29,18 @@ You tell Vert what you want to run, like "12 miles, lots of climbing, singletrac
 - Each route has a 3D map, an elevation profile and a time estimate.
 - Routes with a recorded closure, a Red Flag Warning or land that's shut at that hour don't come up.
 - You can save a route to your phone and open it without signal, share it with a link or download the GPX file.
-- Vert also works inside Claude, and you can search there without a Vert account. [Here is how to add it](https://vert.monster/claude).
+
+### How a request becomes a route
+
+1. AI reads the request and pulls out the distance, climbing, scenery, start time and anything to avoid.
+2. Vert looks for routes that match. Most of them come from a route generator we built on real trail data. The AI never makes up a trail.
+3. Anything closed, off limits at that hour or under a Red Flag Warning gets removed.
+
+## Vert in Claude
+
+Vert also works inside Claude. You can search it without a Vert account. [Here's how to add it](https://vert.monster/claude).
+
+It's an MCP-based app. MCP is a standard way for an AI assistant to use other apps. You talk to Claude like you normally would, and Claude calls Vert when it needs a route. The routes come back as cards with a map, right in the chat.
 
 For example, ask Claude:
 
@@ -43,11 +54,25 @@ Vert returned these three on December 30, 2026:
 | [Headlands Fire Road Loop](https://vert.monster/routes/headlands-fire-road-loop) | 8.1 | 1,526 ft | 1 h 48 min |
 | [Oakwood / Pirates Cove Loop](https://vert.monster/routes/oakwoodvalley-piratescove-loop) | 8.0 | 1,742 ft | 1 h 53 min |
 
-### How a request becomes a route
+### The tools Claude can use
 
-1. AI reads the request and pulls out the distance, climbing, scenery, start time and anything to avoid.
-2. Vert looks for routes that match. Most of them come from a route generator we built on real trail data. The AI never makes up a trail.
-3. Anything closed, off limits at that hour or under a Red Flag Warning gets removed.
+| Tool | What it does | Why it's there |
+| --- | --- | --- |
+| `find_routes` | Takes what you asked for, like distance, climbing, scenery and start time, and returns up to three routes. | So you can ask for a run in your own words. |
+| `get_route` | Gets the details of one route, like the surface, water, dogs, parking and closures. | So you can ask questions before you pick one. |
+| `save_route` | Saves a route to your Vert account. The card has a button to keep it on your phone. | So you have it when there's no signal. |
+| `log_run` | Records that you ran a route, after Claude compares your run with 12 points along it. | So you have a record of your runs, and it helps us check the route. |
+
+If you've connected your calendar or Strava to Claude, it can use your free time and your usual pace to pick a better route.
+
+### The guardrails
+
+- **Real trails only.** Claude can only suggest routes that are already in Vert. It can't make one up.
+- **Closed routes are left out.** So are routes under a Red Flag Warning or on land that's shut at that hour. If that hides a route you would have seen, Claude is told to let you know.
+- **Marin only, for now.** Vert covers part of Marin today. If you ask about somewhere else, Claude is told to say so.
+- **You sign in before anything is saved.** Searching needs no account. Saving a route or logging a run does, and you approve the connection first.
+- **Vert only needs a little about you.** Claude is told to send Vert only what it needs, like your pace or how long you have. Vert doesn't ask for your activities, heart rate or calendar events, and it doesn't keep your pace or free time.
+- **A run has to match the route.** It only counts as checked if it passed at least 10 of the 12 points.
 
 ## How we test it
 
